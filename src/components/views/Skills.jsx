@@ -1,11 +1,8 @@
 import StackBar from '../charts/StackBar'
 import { useReveal } from '../../lib/useReveal'
-import { CAPABILITY_GROUPS as GROUPS, CAPABILITY_TOTAL, CAPABILITY_PROD } from '../../data/capabilities'
+import { CAPABILITY_GROUPS as GROUPS, CAPABILITY_TOTAL, CAPABILITY_PROD, PROFESSIONAL_SKILLS } from '../../data/capabilities'
 
-/**
- * Capabilities, taken from the résumé's own four categories and wording.
- * Filled = used in shipped work. No self-graded percentages anywhere.
- */
+/** Technical skills grouped by area, with project-backed evidence marked. */
 
 export default function Skills() {
   const ref = useReveal()
@@ -19,23 +16,23 @@ export default function Skills() {
           <div>
             <h2 className="panel-title">Capabilities</h2>
             <p className="mt-0.5 text-[0.72rem] text-ink3">
-              {total} tools · {prod} shipped to production
+              {total} technical capabilities · {prod} demonstrated in work
             </p>
           </div>
-          {/* Explicit two-state key — a lone "filled = production" caption
+          {/* Explicit two-state key — a lone "filled = demonstrated" caption
               left people guessing what the outlined ones meant. */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <span className="flex items-center gap-1.5">
               <span className="rounded-chip border border-transparent bg-brand px-1.5 py-[3px] text-[0.66rem] leading-none text-white">
                 Aa
               </span>
-              <span className="text-[0.72rem] text-ink2">Used in shipped work</span>
+              <span className="text-[0.72rem] text-ink2">Demonstrated in work</span>
             </span>
             <span className="flex items-center gap-1.5">
               <span className="rounded-chip border border-line bg-panel px-1.5 py-[3px] text-[0.66rem] leading-none text-ink2">
                 Aa
               </span>
-              <span className="text-[0.72rem] text-ink2">Working knowledge</span>
+              <span className="text-[0.72rem] text-ink2">Additional skills</span>
             </span>
           </div>
         </div>
@@ -87,13 +84,24 @@ export default function Skills() {
                       style={isProd ? { background: g.color } : undefined}
                     >
                       {name}
-                      {isProd ? <span className="sr-only"> (in production)</span> : null}
+                      {isProd ? <span className="sr-only"> (demonstrated in work)</span> : null}
                     </li>
                   ))}
                 </ul>
               </div>
             )
           })}
+        </div>
+        <div className="border-t border-line p-5">
+          <h3 className="panel-title mb-4">Research & professional skills</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {PROFESSIONAL_SKILLS.map((skill) => (
+              <div key={skill.name}>
+                <h4 className="text-[0.86rem] font-semibold text-ink">{skill.name}</h4>
+                <p className="mt-1 text-[0.8rem] leading-relaxed text-ink2">{skill.evidence}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

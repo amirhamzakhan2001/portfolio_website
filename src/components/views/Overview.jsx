@@ -1,3 +1,4 @@
+import { PROFILE } from '../../data/profile'
 import Kpi from '../charts/Kpi'
 import { useReveal } from '../../lib/useReveal'
 import { scrollToId } from '../../lib/useLenis'
@@ -9,11 +10,11 @@ import { CAPABILITY_TOTAL, CAPABILITY_PROD } from '../../data/capabilities'
  * no invented breakdowns.
  */
 
-/** Real, published latencies for the two systems Amir has shipped. Single
+/** Resume-reported latencies for the two systems Amir has shipped. Single
  *  series (magnitude), so one hue, direct labels, no legend needed. */
 const LATENCY = [
   { name: 'Voxa — voice agent', ms: 1000, note: 'End-to-end: speech in → speech out', tag: 'Eyas Ventures' },
-  { name: 'JMI chatbot — RAG', ms: 1500, note: 'Query → grounded answer', tag: 'Jamia Millia Islamia' },
+  { name: 'JMI chatbot — RAG', ms: 1500, note: '1–1.2s average · 1.5s p95 query-to-answer latency', tag: 'Jamia Millia Islamia' },
 ]
 const LAT_MAX = 1800
 
@@ -29,7 +30,7 @@ export default function Overview() {
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="chip chip-ok">
                 <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-ok" />
-                Available for hire
+                Open to engineering roles & PhD opportunities
               </span>
               <span className="chip">New Delhi, India</span>
               <span className="chip chip-brand">M.Sc. AI/ML · 9.49 · Rank 1</span>
@@ -42,23 +43,25 @@ export default function Overview() {
             </h1>
 
             <p className="mt-4 max-w-prose text-lead text-ink2">
-              AI/ML engineer shipping end-to-end products from architecture through deployment —
-              multi-tenant voice AI platforms, RAG pipelines, agentic systems and no-code
-              workflow automation. Most recently built{' '}
-              <span className="font-medium text-ink">Voxa</span> at Eyas Ventures.
+              AI/ML Engineer · Generative AI · Agentic AI · Voice AI · LLM Evaluation.
+              I build and evaluate systems from architecture through deployment — from
+              production voice agents and multimodal retrieval to FEHM, my open-source
+              code intelligence toolkit. My research interests centre on trustworthy,
+              accessible AI that works for people.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
+              <button onClick={() => scrollToId('research')} className="btn-sec">Research interests</button>
               <button onClick={() => scrollToId('projects')} className="btn">
                 View projects
               </button>
               <a
-                href="/Amir_Hamza_Resume.pdf"
+                href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-sec"
               >
-                Résumé (PDF)
+                View resume ↗
               </a>
             </div>
           </div>
@@ -93,8 +96,8 @@ export default function Overview() {
         <div className="rv">
           <Kpi
             value={PRODUCTION_COUNT}
-            label="Products in production"
-            sub="Shipped at Eyas Ventures"
+            label="Products delivered"
+            sub="Open-source & industry work"
             tone="ok"
           />
         </div>
@@ -108,8 +111,8 @@ export default function Overview() {
         <div className="rv">
           <Kpi
             value={CAPABILITY_TOTAL}
-            label="Tools in the stack"
-            sub={`${CAPABILITY_PROD} used in shipped work`}
+            label="Technical capabilities"
+            sub={`${CAPABILITY_PROD} demonstrated in work`}
           />
         </div>
       </div>
@@ -119,10 +122,10 @@ export default function Overview() {
         <div className="rv panel">
           <div className="panel-head">
             <div>
-              <h2 className="panel-title">Response latency — shipped systems</h2>
-              <p className="mt-0.5 text-[0.72rem] text-ink3">Lower is better</p>
+              <h2 className="panel-title">Reported system latency</h2>
+              <p className="mt-0.5 text-[0.72rem] text-ink3">Voxa end-to-end latency · JMI p95 latency</p>
             </div>
-            <span className="chip chip-ok">Measured</span>
+            <span className="chip chip-ok">Resume results</span>
           </div>
           <div className="panel-body flex flex-col gap-5">
             {LATENCY.map((l, i) => (
@@ -168,17 +171,17 @@ export default function Overview() {
           <ul className="divide-y divide-line">
             {[
               {
-                t: 'JMI University AI Chatbot',
-                o: 'RAG on Qwen · 50+ departments',
-                d: 'Completed 2026',
-                n: 'Chatbot layer, backend services and a role-based admin portal.',
+                t: 'FEHM · open-source code intelligence',
+                o: 'CLI · MCP · source-grounded context',
+                d: 'Released 2026',
+                n: 'Local-first repository graphs, architecture analysis and coding assistant integrations. Released on PyPI.',
                 c: '#2A5BD7',
               },
               {
-                t: 'AI Engineer Intern',
+                t: 'AI Engineer',
                 o: 'Eyas Ventures · Noida',
                 d: 'Feb – Jul 2026',
-                n: 'Built Voxa, a no-code automation builder and an embeddable AI widget.',
+                n: 'Built Voxa and a multi-agent presentation system with evaluation, tracing and provider fallbacks.',
                 c: '#0E9384',
               },
               {

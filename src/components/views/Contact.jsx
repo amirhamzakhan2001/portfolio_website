@@ -1,11 +1,12 @@
+import { PROFILE } from '../../data/profile'
 import { useReveal } from '../../lib/useReveal'
 
 const CHANNELS = [
   ['Email', 'amirhamzakhan2001@gmail.com', 'mailto:amirhamzakhan2001@gmail.com', 'Fastest'],
   ['Phone', '+91 75418 96866', 'tel:+917541896866', null],
-  ['LinkedIn', 'in/amirhamzakhan032001', 'https://www.linkedin.com/in/amirhamzakhan032001', null],
-  ['GitHub', 'amirhamzakhan2001', 'https://github.com/amirhamzakhan2001', null],
-  ['Résumé', 'Download PDF', '/Amir_Hamza_Resume.pdf', null],
+  ['LinkedIn', 'in/amirhamzakhan032001', PROFILE.linkedinUrl, null],
+  ['GitHub', 'amirhamzakhan2001', PROFILE.githubUrl, null],
+  ['Resume', 'View on Google Drive', PROFILE.resumeUrl, null],
 ]
 
 export default function Contact() {
@@ -22,17 +23,17 @@ export default function Contact() {
             </span>
             <h2 className="text-h2 font-semibold text-ink">Let&rsquo;s build something.</h2>
             <p className="mt-3 max-w-prose text-base2 text-ink2">
-              I&rsquo;ve just finished my M.Sc. and a build-heavy internship shipping voice AI,
-              agentic systems and automation tooling. I&rsquo;m looking for teams building AI
-              products that have to hold up in front of real users. I read and answer every
-              message myself.
+              I&rsquo;m exploring PhD opportunities and research collaborations in trustworthy AI,
+              multilingual speech, LLM evaluation, accessibility and healthcare. I&rsquo;m also
+              open to AI/ML engineering roles building reliable systems for real users.
+              If your lab or team works in these areas, I&rsquo;d welcome a conversation.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
               <a href="mailto:amirhamzakhan2001@gmail.com" className="btn">
                 Send an email
               </a>
-              <a href="/Amir_Hamza_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-sec">
-                Résumé (PDF)
+              <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-sec">
+                View resume ↗
               </a>
             </div>
           </div>

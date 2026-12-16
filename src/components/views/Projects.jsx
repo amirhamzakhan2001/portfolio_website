@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 import { useReveal } from '../../lib/useReveal'
-import { PROJECTS, PROJECT_COUNT, SHIPPED_COUNT, WIP_COUNT } from '../../data/projects'
+import { PROJECTS, FEATURED_COUNT, SHIPPED_COUNT, WIP_COUNT } from '../../data/projects'
 
 /**
  * Projects table. Content lives in src/data/projects.js — this file only
@@ -14,7 +14,7 @@ const STATUS = {
 
 export default function Projects() {
   const ref = useReveal()
-  const [open, setOpen] = useState('voxa')
+  const [open, setOpen] = useState('fehm')
 
   return (
     <section id="projects" className="mt-4 scroll-mt-24" ref={ref}>
@@ -23,7 +23,7 @@ export default function Projects() {
           <div>
             <h2 className="panel-title">Projects</h2>
             <p className="mt-0.5 text-[0.72rem] text-ink3">
-              {PROJECT_COUNT} entries · select a row to open its card
+              {FEATURED_COUNT} featured projects · select a row to open its card
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -60,9 +60,15 @@ export default function Projects() {
                         />
                       </td>
                       <td>
-                        <span className="block font-mono text-[0.82rem] font-medium text-ink">
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`project-${r.id}`}
+                          onClick={(event) => { event.stopPropagation(); setOpen(isOpen ? null : r.id) }}
+                          className="block text-left font-mono text-[0.82rem] font-medium text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                        >
                           {r.name}
-                        </span>
+                        </button>
                         <span className="mt-0.5 block text-[0.74rem] text-ink3">{r.org}</span>
                       </td>
                       <td>
@@ -91,7 +97,7 @@ export default function Projects() {
                     {isOpen && (
                       <tr>
                         <td colSpan={7} className="!px-0 !py-0">
-                          <div className="border-y border-line bg-sunk/50 px-4 py-5 md:px-6">
+                          <div id={`project-${r.id}`} className="border-y border-line bg-sunk/50 px-4 py-5 md:px-6">
                             <h3 className="mb-4 text-[1rem] font-semibold text-ink">{r.title}</h3>
                             <div className="grid gap-5 md:grid-cols-3">
                               {[
