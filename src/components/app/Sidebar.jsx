@@ -1,9 +1,11 @@
+import { PROFILE } from '../../data/profile'
 import { useEffect, useState } from 'react'
 import { scrollToId } from '../../lib/useLenis'
 import { SOCIALS, SocialIcon } from '../../data/socials'
 
 export const VIEWS = [
   { id: 'overview', label: 'Overview', glyph: '▤' },
+  { id: 'research', label: 'Research interests', glyph: '◎' },
   { id: 'projects', label: 'Projects', glyph: '◱' },
   { id: 'foundations', label: 'Foundations', glyph: '▟' },
   { id: 'skills', label: 'Capabilities', glyph: '▚' },
@@ -57,7 +59,7 @@ export default function Sidebar() {
           <div className="mt-3 flex items-center gap-1.5 rounded-ctl border border-ok/25 bg-okWash px-2 py-1.5">
             <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-ok" />
             <span className="font-mono text-[0.62rem] uppercase tracking-wide text-ok">
-              Available for hire
+              Open to roles & PhD
             </span>
           </div>
         </div>
@@ -98,8 +100,8 @@ export default function Sidebar() {
 
         {/* rail footer */}
         <div className="border-t border-line p-2.5">
-          <a href="/Amir_Hamza_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn w-full">
-            Download resume
+          <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn w-full">
+            View resume ↗
           </a>
           <div className="mt-2 flex items-center justify-center gap-1.5 px-1">
             {SOCIALS.map(({ label, href, viewBox, path }) => (

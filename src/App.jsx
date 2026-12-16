@@ -1,6 +1,7 @@
 import { useLenis } from './lib/useLenis'
 import Sidebar from './components/app/Sidebar'
 import Topbar from './components/app/Topbar'
+import Research from './components/views/Research'
 import Overview from './components/views/Overview'
 import Projects from './components/views/Projects'
 import Foundations from './components/views/Foundations'
@@ -29,6 +30,7 @@ export default function App() {
       >
         <div className="mx-auto w-full max-w-content">
           <Overview />
+          <Research />
           <Projects />
           <Foundations />
           <Skills />

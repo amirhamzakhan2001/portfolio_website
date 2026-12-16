@@ -7,10 +7,10 @@ const ROWS = [
   {
     from: 'Feb 2026',
     to: 'Jul 2026',
-    title: 'AI Engineer Intern',
+    title: 'AI Engineer',
     org: 'Eyas Ventures · Noida',
     kind: 'Work',
-    body: 'Built Voxa — a multi-tenant voice AI platform with configurable STT, LLM and TTS per tenant — plus a no-code workflow automation builder and an embeddable AI website widget.',
+    body: 'Built Voxa, handling 100+ daily calls at approximately 1-second end-to-end latency, with conversation evaluation, monitoring and provider failover. Developed a multi-agent presentation system with claim verification, tracing, structured outputs, retries and fallbacks.',
   },
   {
     from: 'Oct 2025',
@@ -18,7 +18,7 @@ const ROWS = [
     title: 'AI Model Evaluation Researcher',
     org: 'Outlier AI · remote',
     kind: 'Work',
-    body: 'Evaluated LLM output against structured rubrics for factual accuracy, hallucination detection, faithfulness, instruction-following and safety compliance, and identified recurring failure patterns across large-scale assessment tasks.',
+    body: 'Evaluated LLM output against structured rubrics for factual accuracy, hallucination detection, faithfulness, instruction-following and safety compliance, designed adversarial and edge-case prompts, and documented recurring failure patterns with rubric-aligned feedback.',
   },
   {
     from: '2024',

@@ -1,3 +1,4 @@
+import { PROFILE } from '../../data/profile'
 import { SOCIALS, SocialIcon } from '../../data/socials'
 
 export default function Topbar() {
@@ -20,7 +21,7 @@ export default function Topbar() {
         {/* right cluster */}
         <div className="flex shrink-0 items-center gap-2">
           <span className="hidden font-mono text-[0.66rem] text-ink3 md:inline">
-            Last updated Aug 2026
+            Updated {PROFILE.lastUpdated}
           </span>
           {SOCIALS.map(({ label, href, viewBox, path }) => (
             <a
@@ -39,7 +40,7 @@ export default function Topbar() {
             href="mailto:amirhamzakhan2001@gmail.com"
             className="btn !px-3 !py-1.5 !text-[0.78rem]"
           >
-            Hire me
+            Let’s talk
           </a>
         </div>
       </div>
